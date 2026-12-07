@@ -59,8 +59,8 @@ export function CheckboxGroupRenderer({
               disabled={disabled}
               onCheckedChange={(checked) => {
                 handleChange(checked === true, option.value);
-                onBlur?.();
               }}
+              onBlur={onBlur}
             />
 
             <Label htmlFor={`${name}-${option.value}`}>{option.label}</Label>

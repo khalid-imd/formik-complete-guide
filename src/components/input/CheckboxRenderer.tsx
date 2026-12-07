@@ -40,8 +40,8 @@ export function CheckboxRenderer({
           aria-invalid={!!error}
           onCheckedChange={(checked) => {
             onChange?.(checked === true);
-            onBlur?.();
           }}
+          onBlur={onBlur}
         />
 
         <div className="space-y-1">

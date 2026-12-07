@@ -12,7 +12,8 @@ import {
   ChevronRightIcon,
   ChevronDownIcon,
 } from "lucide-react";
-import { Button, buttonVariants } from "./button";
+import { Button } from "./button";
+import { buttonVariants } from "./button-variants";
 
 function Calendar({
   className,

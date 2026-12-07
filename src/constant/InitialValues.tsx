@@ -1,3 +1,8 @@
+export interface TitleItem {
+  title: string;
+  description: string;
+}
+
 export interface EmployeeFormValues {
   firstName: string;
   lastName: string;
@@ -8,6 +13,7 @@ export interface EmployeeFormValues {
   department: string;
   birthDate: string;
   skills: string[];
+  titles: TitleItem[];
   isActive: boolean;
   address: string;
   agreeToTerms: boolean;
@@ -24,6 +30,12 @@ export const initialValues: EmployeeFormValues = {
   birthDate: "",
   address: "",
   skills: [],
+  titles: [
+    {
+      title: "",
+      description: "",
+    },
+  ],
   isActive: true,
   agreeToTerms: false,
 };

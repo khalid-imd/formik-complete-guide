@@ -1,5 +1,6 @@
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
+import { getGridItemProps } from "./grid-span";
 
 interface SwitchRendererProps {
   label: string;
@@ -27,13 +28,7 @@ export function SwitchRenderer({
   onBlur,
 }: SwitchRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
         <div className="space-y-1">
           <Label htmlFor={name}>{label}</Label>

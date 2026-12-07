@@ -1,5 +1,6 @@
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { getGridItemProps } from "./grid-span";
 
 interface InputRendererProps {
   label: string;
@@ -35,13 +36,7 @@ export function InputRenderer({
   onBlur,
 }: InputRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <Label htmlFor={name}>
         {label}
         {required && <span className="ml-1 text-destructive">*</span>}

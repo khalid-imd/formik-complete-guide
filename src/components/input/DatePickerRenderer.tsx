@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { format, parseISO, isValid } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { Label } from "../ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { Calendar } from "../ui/calendar";
+import { getGridItemProps } from "./grid-span";
 
 interface DatePickerRendererProps {
   label: string;
@@ -32,23 +34,18 @@ export function DatePickerRenderer({
   onChange,
   onBlur,
 }: DatePickerRendererProps) {
+  const [open, setOpen] = useState(false);
   const selectedDate =
     value && isValid(parseISO(value)) ? parseISO(value) : undefined;
 
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <Label htmlFor={name}>
         {label}
         {required && <span className="ml-1 text-destructive">*</span>}
       </Label>
 
-      <Popover>
+      <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           render={
             <Button
@@ -59,9 +56,11 @@ export function DatePickerRenderer({
               aria-invalid={!!error}
               className="w-full justify-between font-normal"
             >
-              {selectedDate
-                ? format(selectedDate, "dd MMMM yyyy")
-                : placeholder}
+              {selectedDate ? (
+                format(selectedDate, "dd MMMM yyyy")
+              ) : (
+                <span className="text-muted-foreground">{placeholder}</span>
+              )}
 
               <CalendarIcon className="size-4 text-muted-foreground" />
             </Button>
@@ -71,10 +70,15 @@ export function DatePickerRenderer({
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             mode="single"
+            captionLayout="dropdown"
+            startMonth={new Date(1940, 0)}
+            endMonth={new Date()}
+            disabled={{ after: new Date() }}
             selected={selectedDate}
             onSelect={(date) => {
               onChange?.(date ? format(date, "yyyy-MM-dd") : "");
               onBlur?.();
+              setOpen(false);
             }}
           />
         </PopoverContent>

@@ -1,5 +1,6 @@
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
+import { getGridItemProps } from "./grid-span";
 
 interface TextareaRendererProps {
   label: string;
@@ -33,13 +34,7 @@ export function TextareaRenderer({
   onBlur,
 }: TextareaRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <Label htmlFor={name}>
         {label}
         {required && <span className="ml-1 text-destructive">*</span>}

@@ -1,5 +1,6 @@
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
+import { getGridItemProps } from "./grid-span";
 
 interface CheckboxRendererProps {
   label: string;
@@ -29,23 +30,18 @@ export function CheckboxRenderer({
   onBlur,
 }: CheckboxRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <div className="flex items-start gap-3 rounded-lg border p-4">
         <Checkbox
           id={name}
           name={name}
           checked={value}
           disabled={disabled}
+          aria-invalid={!!error}
           onCheckedChange={(checked) => {
             onChange?.(checked === true);
+            onBlur?.();
           }}
-          onBlur={onBlur}
         />
 
         <div className="space-y-1">

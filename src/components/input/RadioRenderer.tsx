@@ -1,5 +1,6 @@
 import { Label } from "../ui/label";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { getGridItemProps } from "./grid-span";
 
 interface RadioOption {
   label: string;
@@ -34,13 +35,7 @@ export function RadioRenderer({
   onBlur,
 }: RadioRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-3"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-3")}>
       <Label>
         {label}
         {required && <span className="ml-1 text-destructive">*</span>}

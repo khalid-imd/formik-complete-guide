@@ -1,4 +1,5 @@
 import { Label } from "../ui/label";
+import { getGridItemProps } from "./grid-span";
 import {
   Select,
   SelectContent,
@@ -42,21 +43,16 @@ export function SelectRenderer({
   onBlur,
 }: SelectRendererProps) {
   return (
-    <div
-      className="min-w-0 space-y-2"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
+    <div {...getGridItemProps(colSpan, rowSpan, "space-y-2")}>
       <Label htmlFor={name}>
         {label}
         {required && <span className="ml-1 text-destructive">*</span>}
       </Label>
 
       <Select
-        value={value}
-        onValueChange={(value) => onChange?.(value)}
+        items={options}
+        value={value || null}
+        onValueChange={(nextValue) => onChange?.(nextValue ?? "")}
         disabled={disabled}
       >
         <SelectTrigger
